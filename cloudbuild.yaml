@@ -11,10 +11,8 @@
 #     project's Gradle wrapper is used to build and test the code.
 #
 steps:
-# Test against JDK 8
-- name: "eclipse-temurin:8-jdk"
-  entrypoint: "./gradlew"
-  args: ["test", "--info"]
+# Gradle requires JDK 17+ for com.gradleup.nmcp; subprojects still compile and
+# run tests against JDK 8 via per-project JVM toolchains.
 # Test against JDK 21
 - name: "eclipse-temurin:21-jdk"
   entrypoint: "./gradlew"

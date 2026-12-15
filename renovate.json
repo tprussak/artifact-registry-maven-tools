@@ -6,7 +6,7 @@
       "description": "Do not update JDK builder images",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["eclipse-temurin"],
-      "matchCurrentVersion": "/^(8|21|24)-jdk$/",
+      "matchCurrentVersion": "/^(21|24)-jdk$/",
       "enabled": false
     },
     {

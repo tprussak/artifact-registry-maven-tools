@@ -17,6 +17,8 @@
 plugins {
     id 'maven-publish'
     id 'signing'
+    alias(libs.plugins.nmcp)
+    alias(libs.plugins.nmcp.aggregation)
 }
 
 description = 'Artifact Registry Maven Tools'
@@ -127,8 +129,26 @@ publishing {
     }
 }
 
+dependencies {
+    nmcpAggregation project(':')
+}
+
+nmcpAggregation {
+    centralPortal {
+        username = providers.gradleProperty("mavenCentralUsername")
+        password = providers.gradleProperty("mavenCentralPassword")
+        publishingType = providers.gradleProperty("mavenCentralPublishingType").orElse("USER_MANAGED")
+        publicationName = "artifact-registry-maven-tools-${project_version}"
+    }
+}
+
 signing {
-    required { isReleaseVersion && gradle.taskGraph.hasTask("publish") }
+    required {
+        isReleaseVersion && (
+            gradle.taskGraph.hasTask(":publish") ||
+            gradle.taskGraph.hasTask(":publishAllPublicationsToNmcpRepository")
+        )
+    }
 }
 
 project(":artifactregistry-maven-wagon") {

@@ -11,7 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java-version: [8, 21, 24]
+        # Gradle requires JDK 17+ for com.gradleup.nmcp; subprojects compile and
+        # run tests on JDK 8 via per-project JVM toolchains.
+        java-version: [21, 24]
 
     steps:
       - uses: actions/checkout@v4
